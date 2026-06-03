@@ -12,6 +12,26 @@ The site is ready for public hosting on Vercel. It does not depend on localhost,
 - `assets/coastal-hero.png` - coastal hero background
 - `assets/elizabeth-smith-portrait.jpg` - Elizabeth portrait
 - `vercel.json` - Vercel static hosting config
+- `package.json` - static-only package file with no docs dependency
+
+## Important: No docs.json
+
+This project does not use `docs.json`, Next.js, a docs template, or any framework build dependency.
+
+If your Vercel deployment is failing because `docs.json` is missing, your repo is still using an old template file or build command. Replace the repo contents with this static site package, or remove the old framework/package files from the repo.
+
+The deployable root should contain only:
+
+```text
+assets/
+.gitignore
+index.html
+package.json
+README.md
+script.js
+styles.css
+vercel.json
+```
 
 ## Functional Links
 
@@ -32,6 +52,7 @@ index.html
 styles.css
 script.js
 vercel.json
+package.json
 assets/
 ```
 
@@ -41,12 +62,14 @@ assets/
 2. Sign in or create an account.
 3. Click `Add New...` then `Project`.
 4. Import the GitHub repository.
-5. Vercel should detect this as a static site.
-6. Leave build settings blank:
+5. Use these exact settings:
    - Framework Preset: `Other`
    - Build Command: leave empty
    - Output Directory: leave empty
+   - Root Directory: `.` or the folder containing `index.html`
 7. Click `Deploy`.
+
+If Vercel still tries to run a docs/Next.js build, delete the existing Vercel project and re-import the repo with Framework Preset set to `Other`, or clear the project Build Command in Vercel Project Settings.
 
 ### 3. Copy the Live Production URL
 
